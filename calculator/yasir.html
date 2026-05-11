@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        padding: 20px;
+      }
+      section {
+        background: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+      }
+      button {
+        padding: 10px 15px;
+        margin-top: 10px;
+        cursor: pointer;
+      }
+      input {
+        padding: 10px;
+        margin-top: 10px;
+        width: 200px;
+      }
+
+      h2 {
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 111 -->
+    <section>
+      <h2>1. Button Click Meassege</h2>
+      <button id="magBtn">Click me</button>
+      <p id="meassage"></p>
+    </section>
+    <!-- 2 Color Changer -->
+    <section>
+      <h2>2. Background Color Changer</h2>
+      <button id="colorBtn">Change Color</button>
+    </section>
+
+    <!-- 3 -->
+    <section>
+      <h2>3. counter</h2>
+      <h1 id="count">0</h1>
+      <button id="increment">+</button>
+      <button id="decurement">-</button>
+      <button id="reset">reset</button>
+    </section>
+    <!-- 4 Clock -->
+    <section>
+      <h2>4. Live Clock</h2>
+      <h1 id="clock"></h1>
+    </section>
+
+    <!-- 5 -->
+    <section>
+      <h2>5. input Mirror</h2>
+      <input type="text" id="inputMirror" placeholder="type here" />
+      <p id="mirroeText"></p>
+    </section>
+    <!-- 6 -->
+    <section>
+      <input type="text" name="" id="charInput" placeholder="type" />
+      <p id="charCounter">0 Characters</p>
+    </section>
+    <section>
+      <h2>7. Random Number Generator</h2>
+      <button id="randomBtn">Generate</button>
+      <h1 id="randomNumber"></h1>
+    </section>
+    <!-- 8 Age Checker -->
+    <section>
+      <h2>8. Age Checker</h2>
+      <input type="number" id="ageInput" placeholder="Enter Age" />
+      <button id="checkAge">Check</button>
+      <p id="ageResult"></p>
+    </section>
+    <!-- 9 Light On Off -->
+    <section>
+      <h2>9. Light On / Off</h2>
+      <div
+        id="bulb"
+        style="
+          width: 100px;
+          height: 100px;
+          border-radius: 50%;
+          background: gray;
+        "
+      ></div>
+      <button id="toggleBulb">Toggle Light</button>
+    </section>
+    <script>
+      let bulbOn = false;
+      document.getElementById("toggleBulb").onclick = function () {
+        let bulb = document.getElementById("bulb");
+        if (bulbOn) {
+          bulb.style.background = "Gary";
+          //   bulbOn = false;
+        } else {
+          bulb.style.background = "yellow";
+        }
+      };
+      // 1
+
+      document.getElementById("magBtn").onclick = function () {
+        document.getElementById("meassage").innerText = "Well Come ";
+      };
+
+      //   2
+      document.getElementById("colorBtn").onclick = function () {
+        let color = "#" + Math.floor(Math.random() * 16777215).toString(16);
+        document.body.style.backgroundColor = color;
+      };
+
+      //   3
+
+      let count = 0;
+      document.getElementById("increment").onclick = function () {
+        count++;
+        document.getElementById("count").innerText = count;
+      };
+      document.getElementById("decurement").onclick = function () {
+        count--;
+        document.getElementById("count").innerText = count;
+      };
+      document.getElementById("reset").onclick = function () {
+        count = 0;
+        document.getElementById("count").innerText = count;
+      };
+
+      //   4
+
+      setInterval(function () {
+        let time = new Date().toLocaleTimeString();
+        document.getElementById("clock").innerText = time;
+      }, 1000);
+
+      //   5
+
+      document.getElementById("inputMirror").oninput = function () {
+        document.getElementById("mirroeText").innerText = this.value;
+      };
+      //   6
+      document.getElementById("charInput").oninput = function () {
+        document.getElementById("charCounter").innerText =
+          this.value.length + "Character";
+      };
+
+      //   7
+      document.getElementById("randomBtn").onclick = function () {
+        let num = Math.floor(Math.random() * 200);
+        document.getElementById("randomNumber").innerText = num;
+      };
+
+      //   8
+      document.getElementById("checkAge").onclick = function () {
+        let age = document.getElementById("ageInput").value;
+        if (age >= 18) {
+          document.getElementById("ageResult").innerText = "enter";
+        } else {
+          document.getElementById("ageResult").innerText = "no enter";
+        }
+      };
+    </script>
+  </body>
+</html>
